@@ -1,0 +1,43 @@
+**Spring integration test** for <a href="https://github.com/droolsassert/droolsassert/blob/master/src/test/resources/org/droolsassert/weather.drl">weather.drl</a>
+
+	@RunWith(SpringRunner.class)
+	@ContextConfiguration(classes = { AppConfig.class })
+	@DroolsSession("classpath:/org/droolsassert/weather.drl")
+	public class SpringIntegrationTest {
+		@Autowired
+		private RestTemplate restTemplate;
+		@Rule
+		public DroolsAssert drools = new DroolsAssert();
+		
+		@Before
+		public void before() {
+			drools.setGlobal("weatherUrl", "https://samples.openweathermap.org/data/2.5/weather?q=London,uk&appid=b6907d289e10d714a6e88b30761fae22");
+			drools.setGlobal("restTemplate", restTemplate);
+		}
+		
+		@Test
+		@AssertRules({ "Check weather", "Humidity is high" })
+		public void testWeatherInLongon() {
+			drools.advanceTime(1, HOURS);
+			assertEquals(81, drools.getObject(Weather.class).humidity);
+		}
+		
+		public static class AppConfig {
+			@Bean
+			public RestTemplate restTemplate() {
+				return new RestTemplate();
+			}
+		}
+		
+		public static class WeatherResponse {
+			public Weather main;
+		}
+		
+		public static class Weather {
+			public double temp;
+			public int pressure;
+			public int humidity;
+			public double temp_min;
+			public double temp_max;
+		}
+	}
