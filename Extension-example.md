@@ -1,4 +1,5 @@
-Extend the class to override existing and encapsulate new utilities to deal with the session
+Don't you have util class with miscellaneous support methods to check application specific state of the session?  
+Session wrapper would be good place to encapsulate them, exposing neat and lovely API to be used in test.
 
 	@DroolsSession("classpath:/org/droolsassert/logicalEvents.drl")
 	public class ExtensionTest {
