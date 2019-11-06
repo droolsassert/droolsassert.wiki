@@ -1,5 +1,5 @@
 Don't you have util class with miscellaneous support methods to check application specific state of the session for your tests?  
-Session wrapper would be good place to encapsulate them, exposing neat and lovely API to be used in tests.
+Session wrapper would be good place to encapsulate them, exposing neat and lovely API for the test.
 
 	import static org.junit.runners.model.MultipleFailureException.assertEmpty;
 
