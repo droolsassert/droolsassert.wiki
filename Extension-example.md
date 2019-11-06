@@ -20,6 +20,10 @@ Session wrapper would be good place to encapsulate them, exposing neat and lovel
 			
 			private ObjectMapper yaml = new ObjectMapper(new YAMLFactory());
 			
+			public void assertNoErrors() throws Exception {
+				assertEmpty(new ArrayList<Throwable>(getObjects(Throwable.class)));
+			}
+			
 			@Override
 			protected String factToString(Object fact) {
 				try {
@@ -27,10 +31,6 @@ Session wrapper would be good place to encapsulate them, exposing neat and lovel
 				} catch (JsonProcessingException e) {
 					throw new RuntimeException("Cannot format to yaml", e);
 				}
-			}
-			
-			public void assertNoErrors() throws Exception {
-				assertEmpty(new ArrayList<Throwable>(getObjects(Throwable.class)));
 			}
 		}
 	}
