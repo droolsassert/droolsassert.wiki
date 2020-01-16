@@ -1,4 +1,4 @@
-**Name patters and escape spec** for <a href="https://github.com/droolsassert/droolsassert/blob/master/src/test/resources/org/droolsassert/complex%20name%20test%20%24%7Bwith%7D(and)%5Bor%5D.drl">complex name test ${with}(and)[or].drl</a>
+**Name patters** for <a href="https://github.com/droolsassert/droolsassert/blob/master/src/test/resources/org/droolsassert/complex%20name%20test%20%24%7Bwith%7D(and)%5Bor%5D.drl">complex name test ${with}(and)[or].drl</a>
 
 	@DroolsSession("classpath:/org/droolsassert/complex name * ${with}(*)[or].drl")
 	public class ComplexNameTest {
