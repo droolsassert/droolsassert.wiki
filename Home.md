@@ -3,4 +3,5 @@
 3. [Spring integration test 1](https://github.com/droolsassert/droolsassert/wiki/3.-Spring-integration-test-1)  
 4. [Spring integration test 2](https://github.com/droolsassert/droolsassert/wiki/4.-Spring-integration-test-2)  
 5. [Extend it with your application specific utilities](https://github.com/droolsassert/droolsassert/wiki/5.-Extension-example)  
-6. [Name patterns](https://github.com/droolsassert/droolsassert/wiki/6.-Name-patterns)  
+6. [Performance stats](https://github.com/droolsassert/droolsassert/wiki/6.-Performance-stats)  
+7. [Name patterns](https://github.com/droolsassert/droolsassert/wiki/7.-Name-patterns)  
