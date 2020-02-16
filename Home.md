@@ -5,7 +5,7 @@
 5. [Extend it with your application specific utilities](https://github.com/droolsassert/droolsassert/wiki/5.-Extension-example)  
 6. [Performance stats](https://github.com/droolsassert/droolsassert/wiki/6.-Performance-stats)  
 7. [Name patterns](https://github.com/droolsassert/droolsassert/wiki/7.-Name-patterns)  
-8. [Jbehave integration](https://github.com/droolsassert/droolsassert/wiki/8.-Jbehave-integration)  
-9. [Jbehave Spring example](https://github.com/droolsassert/droolsassert/wiki/9.-Jbehave-Spring-example)  
-10. [JUnit vs jbehave](https://github.com/droolsassert/droolsassert/wiki/10.-JUnit-vs-jbehave)  
+8.1 [Jbehave integration](https://github.com/droolsassert/droolsassert/wiki/8.1-Jbehave-integration)  
+8.2 [Jbehave Spring example](https://github.com/droolsassert/droolsassert/wiki/8.2-Jbehave-Spring-example)  
+8.3 [JUnit vs jbehave](https://github.com/droolsassert/droolsassert/wiki/8.3-JUnit-vs-jbehave)  
 
