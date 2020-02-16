@@ -7,3 +7,5 @@
 7. [Name patterns](https://github.com/droolsassert/droolsassert/wiki/7.-Name-patterns)  
 8. [Jbehave integration](https://github.com/droolsassert/droolsassert/wiki/8.-Jbehave-integration)  
 9. [Jbehave Spring example](https://github.com/droolsassert/droolsassert/wiki/9.-Jbehave-Spring-example)  
+10. [JUnit vs jbehave](https://github.com/droolsassert/droolsassert/wiki/10.-JUnit-vs-jbehave)  
+
