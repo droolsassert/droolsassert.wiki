@@ -8,6 +8,6 @@
 8. Jbehave  
 8.1 [Jbehave integration](https://github.com/droolsassert/droolsassert/wiki/8.1-Jbehave-integration)  
 8.2 [Jbehave Spring example](https://github.com/droolsassert/droolsassert/wiki/8.2-Jbehave-Spring-example)  
-8.3 [Jbehave extention example](https://github.com/droolsassert/droolsassert/wiki/8.3-Jbehave-extention-example)  
+8.3 [Jbehave extention](https://github.com/droolsassert/droolsassert/wiki/8.3-Jbehave-example)  
 8.4 [JUnit vs jbehave](https://github.com/droolsassert/droolsassert/wiki/8.4-JUnit-vs-jbehave)  
 
