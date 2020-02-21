@@ -1,3 +1,5 @@
+<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/logo.png" width="170" height="200" align="right" style="">
+
 1. [Dummy assertions](https://github.com/droolsassert/droolsassert/wiki/1.-Dummy-assertions)  
 2. [Logical events](https://github.com/droolsassert/droolsassert/wiki/2.-Logical-events)  
 3. [Spring integration test 1](https://github.com/droolsassert/droolsassert/wiki/3.-Spring-integration-test-1)  
