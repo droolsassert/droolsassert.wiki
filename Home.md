@@ -1,7 +1,7 @@
 <img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/logo.png" width="170" height="200" align="right" style="">
 
 1. [Dummy assertions](https://github.com/droolsassert/droolsassert/wiki/1.-Dummy-assertions)  
-2. [Logical events](https://github.com/droolsassert/droolsassert/wiki/2.-Logical-events)  
+2. [Complex event processing](https://github.com/droolsassert/droolsassert/wiki/2.-Complex-event-processing)  
 3. [Spring integration test 1](https://github.com/droolsassert/droolsassert/wiki/3.-Spring-integration-test-1)  
 4. [Spring integration test 2](https://github.com/droolsassert/droolsassert/wiki/4.-Spring-integration-test-2)  
 5. [Extend it with your application specific utilities](https://github.com/droolsassert/droolsassert/wiki/5.-Extension-example)  
