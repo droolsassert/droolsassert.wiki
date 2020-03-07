@@ -13,4 +13,4 @@
 8.3 [Jbehave extention](https://github.com/droolsassert/droolsassert/wiki/8.3-Jbehave-extention)  
 8.4 [JUnit vs jbehave](https://github.com/droolsassert/droolsassert/wiki/8.4-JUnit-vs-jbehave)  
 
-[![Analytics](https://ga-beacon.appspot.com/UA-12203641-2/droolsassert/wiki?pixel)](https://github.com/igrigorik/ga-beacon)
+[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki?pixel)](https://github.com/igrigorik/ga-beacon)
