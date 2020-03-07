@@ -1,0 +1,1 @@
+[![Analytics](https://ga-beacon.appspot.com/UA-12203641-2/droolsassert/1.-Dummy-assertions?pixel)](https://github.com/igrigorik/ga-beacon)
