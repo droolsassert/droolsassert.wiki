@@ -21,6 +21,7 @@ Spring ant-like [PathMatchingResourcePatternResolver](https://docs.spring.io/spr
         "classpath:/org/droolsassert/rules.drl",
         "classpath:/com/company/project/*/{regex:.*.(drl|dsl|xlsx|gdst)}",
         "classpath:/com/company/project/*/ruleUnderTest.rdslr" },
+        builderProperties = "drools.dump.dir = target/dump",
         logResources = true)
 
 Declare the rule for the test
