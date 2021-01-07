@@ -23,4 +23,4 @@ file_path - consolidated report file path, default
 
 Maven command line  
 
-    mvn clean install -DargLine="-Ddroolsassert.activationReport"
+    mvn clean install -Ddroolsassert.activationReport
