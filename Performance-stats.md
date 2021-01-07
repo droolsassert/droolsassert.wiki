@@ -65,5 +65,3 @@ Deliver jfree charts at the end of the flow or expose via rest API etc.
         <groupId>org.jfree</groupId>
         <artifactId>jfreechart</artifactId>
     </dependency>
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/2.2-Performance-stats?pixel)](https://github.com/igrigorik/ga-beacon)
