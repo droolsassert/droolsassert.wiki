@@ -56,5 +56,3 @@ Additional dependencies required
         <artifactId>jackson-datatype-joda</artifactId>
         <scope>test</scope>
     </dependency>
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/3.1-Jbehave-integration?pixel)](https://github.com/igrigorik/ga-beacon)
