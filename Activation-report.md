@@ -24,5 +24,3 @@ file_path - consolidated report file path, default
 Maven command line  
 
     mvn clean install -DargLine="-Ddroolsassert.activationReport"
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/2.3-Activation-report?pixel)](https://github.com/igrigorik/ga-beacon)
