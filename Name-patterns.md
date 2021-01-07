@@ -7,7 +7,7 @@
         public DroolsAssert drools = new DroolsAssert();
         
         @Test
-        @TestRules(value = "atomic int rule", ignore = "* ${with}(and)[??]")
+        @TestRules(value = "atomic int rule", ignore = "* ${with}(and)[??]<>")
         public void testInt() {
             drools.insertAndFire(new AtomicInteger(), new AtomicLong());
             assertEquals(1, drools.getObject(AtomicInteger.class).get());
