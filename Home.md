@@ -43,8 +43,6 @@ Specify list of rules expected to be triggered for a scenario with `@TestRules` 
     <dependency>
         <groupId>org.droolsassert</groupId>
         <artifactId>droolsassert</artifactId>
-        <version>2.2.3</version>
+        <version>2.3.0</version>
         <scope>test</scope>
     </dependency>
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki?pixel)](https://github.com/igrigorik/ga-beacon)
