@@ -4,8 +4,8 @@
     * [Complex event processing](./Complex-event-processing)
     * [Sprint integration test](./Spring-integration-test)
     * [Sprint integration test. Reusing KieContainer](./Spring-integration-test.-Reusing-KieContainer)
-  * Other features
     * [Extension example](./Extension-example)
+  * Other features
     * [Performance stats](./Performance-stats)
     * [Activation report](./Activation-report)
     * [State transition report](./State-transition-report)
