@@ -425,5 +425,3 @@ When we observe gaps in heartbeat arrival then rule should be activated.
     SlidingWindowTest.SensorReading[temperature=5.0]
 
 **_[Theory on RedHat site](https://access.redhat.com/documentation/en-us/red_hat_decision_manager/7.4/html/decision_engine_in_red_hat_decision_manager/cep-con_decision-engine)_**
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/1.2-Complex-event-processing?pixel)](https://github.com/igrigorik/ga-beacon)
