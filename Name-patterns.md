@@ -16,5 +16,3 @@
     }
 
 [AntPathMatcher](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/util/AntPathMatcher.html) is used for matching.
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/2.5-Name-patterns?pixel)](https://github.com/igrigorik/ga-beacon)
