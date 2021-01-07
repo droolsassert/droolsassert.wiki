@@ -1,4 +1,3 @@
 ![JUnit vs jbehave](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/junit_vs_jbehave.png)
 
 [Printable](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/junit_vs_jbehave.docx) version
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/3.4-JUnit-vs-jbehave?pixel)](https://github.com/igrigorik/ga-beacon)
