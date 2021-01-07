@@ -134,5 +134,3 @@ Session wrapper would be good place to encapsulate application specific session 
         at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:192)
 
     00:00:00 --> fireAllRules
-
-[![Analytics](https://ga-beacon.appspot.com/UA-160010393-1/droolsassert/wiki/2.1-Extension-example?pixel)](https://github.com/igrigorik/ga-beacon)
