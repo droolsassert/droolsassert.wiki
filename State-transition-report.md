@@ -1,0 +1,17 @@
+Generate state transition report to visualize [rule logic](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl).  
+
+<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png">
+
+Use @DroolsSession#showStateTransitionPopup property for development and define system property for maven  
+
+    -Ddroolsassert.stateTransitionReport[=<image_format>[<path_separator>][<directory_path>]]
+ 
+image_format - graph output image format, default png  
+ 
+directory_path - directory for reports per test, default  
+
+    target/droolsassert/stateTransitions
+
+Maven command line  
+
+    mvn clean install -Ddroolsassert.stateTransitions
