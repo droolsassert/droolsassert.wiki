@@ -14,4 +14,4 @@ directory_path - directory for reports per test, default
 
 Maven command line  
 
-    mvn clean install -Ddroolsassert.stateTransitions
+    mvn clean install -Ddroolsassert.stateTransitionReport
