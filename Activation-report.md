@@ -11,7 +11,7 @@ Other lines show absolute count of rules activation.
 
 Define system property to enable activation reports  
 
-    -Ddroolsassert.activationReport[=[<directory_path>][<path_separator>][<file_path>]]
+    -Ddroolsassert.activationReport[=<directory_path>[<path_separator><file_path>]]
  
 directory_path - directory for reports per test, default  
 
