@@ -4,7 +4,7 @@ Generate state transition report to visualize the [rule logic](https://github.co
 
 Use @DroolsSession#showStateTransitionPopup property for development and define system property for maven  
 
-    -Ddroolsassert.stateTransitionReport[=<image_format>[<path_separator>][<directory_path>]]
+    -Ddroolsassert.stateTransitionReport[=<image_format>[<path_separator><directory_path>]]
  
 image_format - graph output image format, default png  
  
