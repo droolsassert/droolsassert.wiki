@@ -1,4 +1,4 @@
-Generate state transition report to visualize [rule logic](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl).  
+Generate state transition report to visualize the [rule logic](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl).  
 
 <img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png">
 
