@@ -15,7 +15,7 @@ Define system property to enable activation reports
  
 directory_path - directory for reports per test, default  
 
-    target/droolsassert/activationReports/
+    target/droolsassert/activationReports
  
 file_path - consolidated report file path, default  
 
