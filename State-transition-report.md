@@ -10,7 +10,7 @@ image_format - graph output image format, default png
  
 directory_path - directory for reports per test, default  
 
-    target/droolsassert/stateTransitionReports
+    target/droolsassert/stateTransitionReport
 
 Maven command line  
 
