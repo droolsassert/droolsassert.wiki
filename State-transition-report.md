@@ -1,6 +1,6 @@
 Generate state transition report to visualize the [rule logic](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl).  
 
-<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png" width="641" height="667">
+<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png">
 
 Use @DroolsSession#showStateTransitionPopup property for interactive pop-up window while development and define system property for maven  
 
