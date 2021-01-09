@@ -11,6 +11,8 @@
     * [State transition report](./State-transition-report)
     * [Parallel run](./Parallel-run)
     * [Name patterns](./Name-patterns)
+  * Interesting drools examples
+    * [Backward chaining](./Backward-chaining)
   * jbehave
     * [Jbehave integration](./Jbehave-integration)
     * [Jbehave spring example](./Jbehave-Spring-example)
