@@ -50,23 +50,23 @@ state transition graph
 test output
 
 	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic
-	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> inserted #239996948: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
 	00:00:00 --> fireAllRules
-	00:00:00 <-- 'input call' activated by [Dialing#1731295355]
-	00:00:00 --> inserted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
-	00:00:00 --> retracted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
-	00:05:00 --> inserted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:00:00 <-- 'input call' activated by [Dialing#239996948]
+	00:00:00 --> inserted #1060286737: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> retracted #239996948: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:05:00 --> inserted #500336361: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
 	00:05:00 --> fireAllRules
-	00:05:08 <-- 'drop dial-up if callee is talking' activated by [Dialing#1940601516, CallInProgress#361903111]
-	00:05:08 --> inserted #975905570: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=callee is busy]
-	00:05:08 <-- 'input call dropped' activated by [CallDropped#975905570, Dialing#1940601516]
+	00:05:08 <-- 'drop dial-up if callee is talking' activated by [Dialing#500336361, CallInProgress#1060286737]
+	00:05:08 --> inserted #1869010486: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=callee is busy]
+	00:05:08 <-- 'input call dropped' activated by [CallDropped#1869010486, Dialing#500336361]
 	Dial-up 33333 dropped due to callee is busy
-	00:05:08 --> retracted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
-	00:30:00 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#361903111]
-	00:30:00 --> inserted #1202813399: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=call timed out]
-	00:30:00 <-- 'call in progress dropped' activated by [CallDropped#1202813399, CallInProgress#361903111]
+	00:05:08 --> retracted #500336361: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:30:00 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#1060286737]
+	00:30:00 --> inserted #1296344967: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=call timed out]
+	00:30:00 <-- 'call in progress dropped' activated by [CallDropped#1296344967, CallInProgress#1060286737]
 	Call 11111 dropped due to call timed out
-	00:30:00 --> retracted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:30:00 --> retracted #1060286737: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
 
 First call dismissed in favor of the second call
         
@@ -107,26 +107,26 @@ state transition graph
 test output
 
 	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic2
-	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> inserted #1043529311: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
 	00:00:00 --> fireAllRules
-	00:00:00 <-- 'input call' activated by [Dialing#1731295355]
-	00:00:00 --> inserted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
-	00:00:00 --> retracted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
-	00:05:00 --> inserted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:00:00 <-- 'input call' activated by [Dialing#1043529311]
+	00:00:00 --> inserted #666434428: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> retracted #1043529311: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:05:00 --> inserted #2032015845: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
 	00:05:00 --> fireAllRules
-	00:05:05 --> inserted #1081344572: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=Dismissed]
+	00:05:05 --> inserted #171216365: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=Dismissed]
 	00:05:05 --> fireAllRules
-	00:05:05 <-- 'call in progress dropped' activated by [CallDropped#1081344572, CallInProgress#361903111]
+	00:05:05 <-- 'call in progress dropped' activated by [CallDropped#171216365, CallInProgress#666434428]
 	Call 11111 dropped due to Dismissed
-	00:05:05 --> retracted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
-	00:05:05 <-- 'input call' activated by [CallInProgress#361903111, Dialing#1940601516]
-	00:05:05 --> inserted #678801430: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
-	00:05:05 --> retracted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
-	00:35:05 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#678801430]
-	00:35:05 --> inserted #750797656: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=call timed out]
-	00:35:05 <-- 'call in progress dropped' activated by [CallDropped#750797656, CallInProgress#678801430]
+	00:05:05 --> retracted #666434428: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:05:05 <-- 'input call' activated by [CallInProgress#666434428, Dialing#2032015845]
+	00:05:05 --> inserted #1304558464: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
+	00:05:05 --> retracted #2032015845: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:35:05 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#1304558464]
+	00:35:05 --> inserted #294567648: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=call timed out]
+	00:35:05 <-- 'call in progress dropped' activated by [CallDropped#294567648, CallInProgress#1304558464]
 	Call 33333 dropped due to call timed out
-	00:35:05 --> retracted #678801430: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
+	00:35:05 --> retracted #1304558464: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
 
 **_You can omit `drools.` boilerplate by for extending [test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/ComplexEventProcessing2Test.java) class from the rule if you don't bother._**
 
