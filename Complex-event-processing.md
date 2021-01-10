@@ -1,4 +1,4 @@
-**[Test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/ComplexEventProcessingTest.java) for [complexEventProcessing.drl](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl)**, state transition [graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png)
+**[Test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/ComplexEventProcessingTest.java) for [complexEventProcessing.drl](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/resources/org/droolsassert/complexEventProcessing.drl)**
 
 Here are requirements: when one person calls another they should be connected. Call starts. Any new calls would be awaiting in 'dialing' state until either running call drop, in this case new call would start at once, or await timeout reached and dialing drops. Running call has its own timeout.
 
@@ -14,6 +14,8 @@ First option is to model/test the behavior using time periods. Dialing should be
         public void before() {
             drools.setGlobal("stdout", System.out);
         }
+
+Second call dropped because caller is busy logic
     
         @Test
         public void testCallsConnectAndDisconnectLogic() {
@@ -40,6 +42,83 @@ First option is to model/test the behavior using time periods. Dialing should be
             
             drools.assertAllRetracted();
         }
+
+state transition [graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png), test output
+
+	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic
+	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> fireAllRules
+	00:00:00 <-- 'input call' activated by [Dialing#1731295355]
+	00:00:00 --> inserted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> retracted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:05:00 --> inserted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:05:00 --> fireAllRules
+	00:05:08 <-- 'drop dial-up if callee is talking' activated by [Dialing#1940601516, CallInProgress#361903111]
+	00:05:08 --> inserted #975905570: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=callee is busy]
+	00:05:08 <-- 'input call dropped' activated by [CallDropped#975905570, Dialing#1940601516]
+	Dial-up 33333 dropped due to callee is busy
+	00:05:08 --> retracted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:30:00 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#361903111]
+	00:30:00 --> inserted #1202813399: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=call timed out]
+	00:30:00 <-- 'call in progress dropped' activated by [CallDropped#1202813399, CallInProgress#361903111]
+	Call 11111 dropped due to call timed out
+	00:30:00 --> retracted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+
+First call dismissed in favor of the second call
+        
+        @Test
+        public void testCallsConnectAndDisconnectLogic2() {
+            Dialing caller1Dial = new Dialing("11111", "22222");
+            drools.insertAndFire(caller1Dial);
+            drools.assertRetracted(caller1Dial);
+            CallInProgress call = drools.getObject(CallInProgress.class);
+            assertEquals("11111", call.callerNumber);
+            
+            drools.advanceTime(5, MINUTES);
+            Dialing caller3Dial = new Dialing("33333", "22222");
+            drools.insertAndFire(caller3Dial);
+            drools.assertExist(caller3Dial);
+            
+            drools.advanceTime(5, SECONDS);
+            drools.assertExist(call, caller3Dial);
+            CallDropped callDropped = new CallDropped("11111", "22222", "Dismissed");
+            drools.insertAndFire(callDropped);
+            drools.assertRetracted(call, caller3Dial, callDropped);
+            CallInProgress call2 = drools.getObject(CallInProgress.class);
+            drools.assertExist(call2);
+            
+            drools.advanceTime(10, SECONDS);
+            drools.assertExist(call2);
+            
+            drools.advanceTime(1, HOURS);
+            drools.assertRetracted(call2);
+            
+            drools.assertAllRetracted();
+        }
+
+state transition [graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph2.png), test output
+
+	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic2
+	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> fireAllRules
+	00:00:00 <-- 'input call' activated by [Dialing#1731295355]
+	00:00:00 --> inserted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:00:00 --> retracted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
+	00:05:00 --> inserted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:05:00 --> fireAllRules
+	00:05:05 --> inserted #1081344572: ComplexEventProcessingTest.CallDropped[pair=[22222, 11111],reason=Dismissed]
+	00:05:05 --> fireAllRules
+	00:05:05 <-- 'call in progress dropped' activated by [CallDropped#1081344572, CallInProgress#361903111]
+	Call 11111 dropped due to Dismissed
+	00:05:05 --> retracted #361903111: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+	00:05:05 <-- 'input call' activated by [CallInProgress#361903111, Dialing#1940601516]
+	00:05:05 --> inserted #678801430: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
+	00:05:05 --> retracted #1940601516: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
+	00:35:05 <-- 'drop the call if caller is talking more than permitted time' activated by [CallInProgress#678801430]
+	00:35:05 --> inserted #750797656: ComplexEventProcessingTest.CallDropped[pair=[22222, 33333],reason=call timed out]
+	00:35:05 <-- 'call in progress dropped' activated by [CallDropped#750797656, CallInProgress#678801430]
+	Call 33333 dropped due to call timed out
+	00:35:05 --> retracted #678801430: ComplexEventProcessingTest.CallInProgress[callerNumber=33333,calleeNumber=22222]
 
 **_You can omit `drools.` boilerplate by for extending [test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/ComplexEventProcessing2Test.java) class from the rule if you don't bother._**
 
@@ -76,56 +155,36 @@ Second option is to stick to events. We can wait for the very rule to be trigger
 
 Domain classes being used
     
-        public static class Dialing {
-            public String callerNumber;
-            public String calleeNumber;
-    
-            public Dialing(String callerNumber, String calleeNumber) {
-                this.callerNumber = callerNumber;
-                this.calleeNumber = calleeNumber;
-            }
-        }
-    
-        public static class CallInProgress {
-            public String callerNumber;
-            public String calleeNumber;
-    
-            public CallInProgress(String callerNumber, String calleeNumber) {
-                this.callerNumber = callerNumber;
-                this.calleeNumber = calleeNumber;
-            }
-        }
-    
-        public static class CallDropped {
-            public String number;
-            public String reason;
-    
-            public CallDropped(String number, String reason) {
-                this.number = number;
-                this.reason = reason;
-            }
+    public static class Dialing {
+        public String callerNumber;
+        public String calleeNumber;
+        
+        public Dialing(String callerNumber, String calleeNumber) {
+            this.callerNumber = callerNumber;
+            this.calleeNumber = calleeNumber;
         }
     }
-
-**Output**
-
-    00:00:00 --> inserted: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
-    00:00:00 --> fireAllRules
-    00:00:00 <-- 'input call' has been activated by the tuple [Dialing]
-    00:00:00 --> inserted: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
-    00:00:00 --> retracted: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
-    00:05:00 --> inserted: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
-    00:05:00 --> fireAllRules
-    00:05:08 <-- 'drop dial-up if callee is talking' has been activated by the tuple [Dialing, CallInProgress]
-    00:05:08 --> inserted: ComplexEventProcessingTest.CallDropped[number=33333,reason=callee is busy]
-    00:05:08 <-- 'input call dropped' has been activated by the tuple [CallDropped, Dialing]
-    Dial-up 33333 dropped due to callee is busy
-    00:05:08 --> retracted: ComplexEventProcessingTest.Dialing[callerNumber=33333,calleeNumber=22222]
-    00:30:00 <-- 'drop the call if caller is talking more than permitted time' has been activated by the tuple [CallInProgress]
-    00:30:00 --> inserted: ComplexEventProcessingTest.CallDropped[number=11111,reason=call timed out]
-    00:30:00 <-- 'call in progress dropped' has been activated by the tuple [CallDropped, CallInProgress]
-    Call 11111 dropped due to call timed out
-    00:30:00 --> retracted: ComplexEventProcessingTest.CallInProgress[callerNumber=11111,calleeNumber=22222]
+    
+    public static class CallInProgress {
+        public String callerNumber;
+        public String calleeNumber;
+        
+        public CallInProgress(String callerNumber, String calleeNumber) {
+            this.callerNumber = callerNumber;
+            this.calleeNumber = calleeNumber;
+        }
+    }
+    
+    public static class CallDropped {
+        public List<String> pair = new ArrayList<>();
+        public String reason;
+        
+        public CallDropped(String callerNumber, String calleeNumber, String reason) {
+            pair.add(calleeNumber);
+            pair.add(callerNumber);
+            this.reason = reason;
+        }
+    }
 
 **Few more tests to mind**
     
