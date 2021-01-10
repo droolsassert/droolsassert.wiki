@@ -15,7 +15,7 @@ First option is to model/test the behavior using time periods. Dialing should be
             drools.setGlobal("stdout", System.out);
         }
 
-Second call dropped because caller is busy
+Second call dropped because callee is busy
     
         @Test
         public void testCallsConnectAndDisconnectLogic() {
