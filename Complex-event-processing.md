@@ -43,7 +43,11 @@ Second call dropped because caller is busy logic
             drools.assertAllRetracted();
         }
 
-state transition [graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png), test output
+state transition graph  
+
+![graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png)
+
+test output
 
 	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic
 	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
@@ -96,7 +100,11 @@ First call dismissed in favor of the second call
             drools.assertAllRetracted();
         }
 
-state transition [graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph2.png), test output
+state transition graph  
+
+![graph](https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph2.png)
+
+test output
 
 	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic2
 	00:00:00 --> inserted #1731295355: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
