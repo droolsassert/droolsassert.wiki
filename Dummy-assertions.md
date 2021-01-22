@@ -13,7 +13,7 @@ Any `AtomicInteger` or `AtomicLong` will be incremented on insertion. Session is
         @Rule
         public DroolsAssert drools = new DroolsAssert();
 
-When AtomicLong is inserted then inital value 0 is incremented and the only 'atomic int rule' is triggered. Notice the object is found in the session by it's class, `getObject` method will throw an exception if there will be zero or more than one instance of the class.
+When AtomicInteger is inserted then inital value 0 is incremented and the only 'atomic int rule' is triggered. Notice the object is found in the session by it's class, `getObject` method will throw an exception if there will be zero or more than one instance of the class.
 
         @Test
         @TestRules(expected = "atomic int rule")
