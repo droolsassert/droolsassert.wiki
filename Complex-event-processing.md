@@ -106,7 +106,7 @@ state transition graph
 
 test output
 
-	00:00:00 org.droolsassert.ComplexEventProcessing2Test#testCallsConnectAndDisconnectLogic2
+	00:00:00 org.droolsassert.ComplexEventProcessingTest#testCallsConnectAndDisconnectLogic2
 	00:00:00 --> inserted #1415439780: ComplexEventProcessingTest.Dialing[callerNumber=11111,calleeNumber=22222]
 	00:00:00 --> fireAllRules
 	00:00:00 <-- 'input call' activated by [Dialing#1415439780]
