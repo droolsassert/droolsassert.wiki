@@ -6,9 +6,9 @@
     * [Sprint integration test. Reusing KieContainer](./Spring-integration-test.-Reusing-KieContainer)
     * [Extension example](./Extension-example)
   * Other features
-    * [Performance stats](./Performance-stats)
     * [Activation report](./Activation-report)
     * [State transition report](./State-transition-report)
+    * [Performance stats](./Performance-stats)
     * [Parallel run](./Parallel-run)
     * [Name patterns](./Name-patterns)
   * Interesting drools examples
