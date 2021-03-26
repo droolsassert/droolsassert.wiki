@@ -2,8 +2,8 @@
   * Test API
     * [Dummy assertions](./Dummy-assertions)
     * [Complex event processing](./Complex-event-processing)
-    * [Sprint integration test](./Spring-integration-test)
-    * [Sprint integration test. Reusing KieContainer](./Spring-integration-test.-Reusing-KieContainer)
+    * [Spring integration test](./Spring-integration-test)
+    * [Spring integration test. Reusing KieContainer](./Spring-integration-test.-Reusing-KieContainer)
     * [Extension example](./Extension-example)
   * Other features
     * [Activation report](./Activation-report)
