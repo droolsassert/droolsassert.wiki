@@ -19,4 +19,4 @@
     * [Jbehave extension](./Jbehave-extention)
     * [JUnit vs jbehave](./JUnit-vs-jbehave)
   * Misc
-    * [Popularity](./Popularity)
+    * [Nexus downloads](./Nexus-downloads)
