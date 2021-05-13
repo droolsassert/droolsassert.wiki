@@ -43,7 +43,7 @@ You can print performance statistic which is automatically gathered while test r
         @Test
         @TestRules(expected = { "sleep method", "more than 200" })
         public void testRulesChronoChartRecorder() {
-            drools.setRulesChrono(new RulesChronoChartRecorder(5000));
+            drools.setRulesChrono(new RulesChronoChartRecorder(5000).schedule());
             
             for (int i = 1; i <= 110; i++)
                 drools.insertAndFire(randomFunction(i));
