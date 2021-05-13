@@ -52,7 +52,7 @@ You can print performance statistic which is automatically gathered while test r
             RulesChronoChartRecorder rulesChrono = drools.getRulesChrono();
             TreeMap<String, TimeSeries> rulesMaxChart = rulesChrono.getRulesMaxChart();
             rulesChrono.getRulesAvgChart().entrySet()
-                    .forEach(e -> pngChart(format("charts/%s.png", e.getKey()), 1024, 500, e.getValue(), black, rulesMaxChart.get(e.getKey()), lightGray));
+                    .forEach(e -> ChartUtils.pngChart(format("charts/%s.png", e.getKey()), 1024, 500, e.getValue(), black, rulesMaxChart.get(e.getKey()), lightGray));
         }
     }
 
