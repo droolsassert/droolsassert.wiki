@@ -45,7 +45,8 @@
 
 **Output**
 
-    <-- 'Check weather' has been activated by the tuple [InitialFactImpl]
-    --> inserted: SpringIntegrationTest.Weather[temp=280.32,pressure=1012,humidity=81,temp_min=279.15,temp_max=281.15]
-    <-- 'Humidity is high' has been activated by the tuple [Weather]
-    Humidity is 81%
+	00:00:00 org.droolsassert.SpringIntegrationTest#testWeatherInLongon
+	00:00:01 <-- 'Check weather' activated by [InitialFactImpl#730955696]
+	00:00:01 --> inserted #1204822967: SpringIntegrationTest.Weather[temp=280.32,pressure=1012,humidity=81,temp_min=279.15,temp_max=281.15]
+	00:00:01 <-- 'Humidity is high' activated by [Weather#1204822967]
+	Humidity is 81%
