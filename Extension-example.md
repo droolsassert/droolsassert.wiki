@@ -98,39 +98,41 @@ Session wrapper would be good place to encapsulate application specific session 
 
 **Output**
 
-    00:00:00 --> inserted: Trade ---
-    tradeDate: "2020-02-24"
-    settlementDate: "2020-03-27"
+	00:00:00 org.droolsassert.ExtensionTest#testInsertFromYaml
+	00:00:00 --> inserted #185164978: Trade ---
+	tradeDate: "2021-05-17"
+	settlementDate: "2021-06-18"
 
-    00:00:00 --> fireAllRules
-    00:00:00 --> inserted: java.lang.RuntimeException: Something reported
-        at org.droolsassert.ExtensionTest.testNoErrors(ExtensionTest.java:34)
-        at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
-        at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.lang.reflect.Method.invoke(Method.java:498)
-        at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
-        at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-        at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
-        at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-        at org.junit.internal.runners.statements.ExpectException.evaluate(ExpectException.java:19)
-        at org.droolsassert.DroolsAssert.evaluate(DroolsAssert.java:539)
-        at org.droolsassert.DroolsAssert$1.evaluate(DroolsAssert.java:527)
-        at org.junit.rules.RunRules.evaluate(RunRules.java:20)
-        at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
-        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
-        at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
-        at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
-        at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
-        at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
-        at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
-        at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
-        at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
-        at org.eclipse.jdt.internal.junit4.runner.JUnit4TestReference.run(JUnit4TestReference.java:86)
-        at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:38)
-        at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:459)
-        at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:678)
-        at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:382)
-        at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:192)
+	00:00:00 --> fireAllRules
+	00:00:00 org.droolsassert.ExtensionTest#testNoErrors
+	00:00:00 --> inserted #233519968: java.lang.RuntimeException: Something reported
+		at org.droolsassert.ExtensionTest.testNoErrors(ExtensionTest.java:35)
+		at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+		at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.lang.reflect.Method.invoke(Method.java:498)
+		at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+		at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+		at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+		at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+		at org.junit.internal.runners.statements.ExpectException.evaluate(ExpectException.java:19)
+		at org.droolsassert.DroolsAssert.evaluate(DroolsAssert.java:820)
+		at org.droolsassert.DroolsAssert$1.evaluate(DroolsAssert.java:812)
+		at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+		at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+		at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+		at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+		at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+		at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+		at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+		at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+		at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+		at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+		at org.eclipse.jdt.internal.junit4.runner.JUnit4TestReference.run(JUnit4TestReference.java:89)
+		at org.eclipse.jdt.internal.junit.runner.TestExecution.run(TestExecution.java:41)
+		at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:542)
+		at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.runTests(RemoteTestRunner.java:770)
+		at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.run(RemoteTestRunner.java:464)
+		at org.eclipse.jdt.internal.junit.runner.RemoteTestRunner.main(RemoteTestRunner.java:210)
 
-    00:00:00 --> fireAllRules
+	00:00:00 --> fireAllRules
