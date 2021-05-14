@@ -56,8 +56,8 @@
 
 **Output**
 
-	00:00:00 org.droolsassert.SpringIntegrationTest#testWeatherInLongon
-	00:00:01 <-- 'Check weather' activated by [InitialFactImpl#730955696]
-	00:00:01 --> inserted #1204822967: SpringIntegrationTest.Weather[temp=280.32,pressure=1012,humidity=81,temp_min=279.15,temp_max=281.15]
-	00:00:01 <-- 'Humidity is high' activated by [Weather#1204822967]
+	00:00:00 org.droolsassert.SpringIntegration2Test#testWeatherInLongon
+	00:00:01 <-- 'Check weather' activated by [InitialFactImpl#204568533]
+	00:00:01 --> inserted #79094208: SpringIntegrationTest.Weather[temp=280.32,pressure=1012,humidity=81,temp_min=279.15,temp_max=281.15]
+	00:00:01 <-- 'Humidity is high' activated by [Weather#79094208]
 	Humidity is 81%
