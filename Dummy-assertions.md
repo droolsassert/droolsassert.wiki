@@ -57,32 +57,26 @@ No rules expected to be triggered when we insert BigDecimal and object should ha
 
 **Example output**
 
-    --> inserted: AtomicInteger[value=0]
-    --> fireAllRules
-    <-- 'before' has been activated by the tuple [AtomicInteger]
-    before rules: 0
-    <-- 'atomic int rule' has been activated by the tuple [AtomicInteger]
-    <-- 'after' has been activated by the tuple [AtomicInteger]
-    after rules: 1
-    --> inserted: AtomicInteger[value=0]
-    --> inserted: AtomicLong[value=0]
-    --> inserted: AtomicLong[value=0]
-    --> fireAllRules
-    <-- 'before' has been activated by the tuple [AtomicLong]
-    before rules: 0
-    <-- 'before' has been activated by the tuple [AtomicLong]
-    before rules: 0
-    <-- 'before' has been activated by the tuple [AtomicInteger]
-    before rules: 0
-    <-- 'atomic int rule' has been activated by the tuple [AtomicInteger]
-    <-- 'atomic long rule' has been activated by the tuple [AtomicLong]
-    <-- 'atomic long rule' has been activated by the tuple [AtomicLong]
-    <-- 'after' has been activated by the tuple [AtomicLong]
-    after rules: 1
-    <-- 'after' has been activated by the tuple [AtomicLong]
-    after rules: 1
-    <-- 'after' has been activated by the tuple [AtomicInteger]
-    after rules: 1
+	00:00:00 org.droolsassert.DroolsAssertTest#testLong
+	00:00:00 --> inserted #749981943: AtomicInteger[value=0]
+	00:00:00 --> inserted #567852222: AtomicLong[value=0]
+	00:00:00 --> inserted #1541433310: AtomicLong[value=0]
+	00:00:00 --> fireAllRules
+	00:00:00 <-- 'before' activated by [AtomicInteger#749981943]
+	before rules: 0
+	00:00:00 <-- 'before' activated by [AtomicLong#567852222]
+	before rules: 0
+	00:00:00 <-- 'before' activated by [AtomicLong#1541433310]
+	before rules: 0
+	00:00:00 <-- 'atomic int rule' activated by [AtomicInteger#749981943]
+	00:00:00 <-- 'atomic long rule' activated by [AtomicLong#567852222]
+	00:00:00 <-- 'atomic long rule' activated by [AtomicLong#1541433310]
+	00:00:00 <-- 'after' activated by [AtomicInteger#749981943]
+	after rules: 1
+	00:00:00 <-- 'after' activated by [AtomicLong#567852222]
+	after rules: 1
+	00:00:00 <-- 'after' activated by [AtomicLong#1541433310]
+	after rules: 1
 
 **Example failure**
 
