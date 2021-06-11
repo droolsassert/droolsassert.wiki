@@ -35,7 +35,7 @@ Atomic long rule will be triggered twice, `getObjects` method returns all instan
             assertEquals(2, drools.getObjects(AtomicLong.class).size());
         }
 
-You can assert how many times the rule was triggered and use method local `ignore` option. Wildcards could be used to ignore multiple rules matching a pattern, [more](https://github.com/droolsassert/droolsassert/wiki/8.-Name-patterns)
+You can assert how many times the rule was triggered and use method local `ignore` option. Wildcards could be used to ignore multiple rules matching a pattern, [more](https://github.com/droolsassert/droolsassert/wiki/Name-patterns)
     
         @Test
         @TestRules(expectedCount = { "2", "atomic long rule" }, ignore = "* int rule")
