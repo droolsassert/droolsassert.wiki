@@ -2,7 +2,6 @@
 
     @RunWith(SpringRunner.class)
     @ContextConfiguration(classes = { AppConfig.class })
-    @DroolsSession
     public class SpringIntegrationTest2 {
         
         @Autowired
