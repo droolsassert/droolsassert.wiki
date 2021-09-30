@@ -5,6 +5,7 @@ It is safe to parallelize test execution.
 	    <artifactId>maven-surefire-plugin</artifactId>
 	    <configuration>
 	        <parallel>classes</parallel>
+	        <forkCount>0</forkCount>
 	        <threadCount>10</threadCount>
 	    </configuration>
 	</plugin>
