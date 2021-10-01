@@ -7,7 +7,7 @@ First option is to model/test the behavior using time periods. Dialing should be
     @DroolsSession("org/droolsassert/complexEventProcessing.drl")
     public class ComplexEventProcessingTest {
     
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
     
         @Before
@@ -246,7 +246,7 @@ When heartbeats come regularly, no activations are expected.
     @DroolsSession("classpath:/org/droolsassert/temporalReasoning.drl")
     public class TemporalReasoningTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Before
@@ -317,7 +317,7 @@ When we observe gaps in heartbeat arrival then rule should be activated.
     @DroolsSession("classpath:/org/droolsassert/temporalReasoning.drl")
     public class TemporalReasoningTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Before
@@ -358,7 +358,7 @@ When we observe gaps in heartbeat arrival then rule should be activated.
     @DroolsSession("classpath:/org/droolsassert/slidingTimeWindow.drl")
     public class SlidingWindowTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Before
@@ -440,7 +440,7 @@ When we observe gaps in heartbeat arrival then rule should be activated.
     @DroolsSession("classpath:/org/droolsassert/slidingLengthWindow.drl")
     public class SlidingWindowTest2 {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Before
