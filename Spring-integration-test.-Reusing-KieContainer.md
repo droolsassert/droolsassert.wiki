@@ -9,7 +9,7 @@
         @Autowired
         private RestTemplate restTemplate;
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert() {
             protected KieSession newSession(DroolsSession droolsSessionMeta) {
                 KieSessionConfiguration config = newKnowledgeSessionConfiguration();
