@@ -3,7 +3,7 @@
     @DroolsSession("classpath:/org/droolsassert/complex name * ${with}(*)[or].drl")
     public class ComplexNameTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Test
