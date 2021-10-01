@@ -2,31 +2,37 @@ Look at Jbehave alternatives for respective junit tests: [droolsAssert](https://
 
 This is how you can run those stories
 
-    public class JbehaveStories extends JUnitStories {
-        
-        private DroolsAssertSteps<DroolsAssert> droolsAssertSteps = new DroolsAssertSteps<>();
-        
-        @Override
-        public Configuration configuration() {
-            return new MostUsefulConfiguration()
-                    .useStoryParser(new RegexStoryParser(new ExamplesTableFactory(new LoadFromClasspath(this.getClass()), new TableTransformers())))
-                    .useStoryReporterBuilder(new StoryReporterBuilder()
-                            .withCodeLocation(codeLocationFromClass(this.getClass()))
-                            .withDefaultFormats().withFormats(TXT)
-                            .withReporters(droolsAssertSteps)
-                            .withFailureTrace(true));
-        }
-        
-        @Override
-        public InjectableStepsFactory stepsFactory() {
-            return new InstanceStepsFactory(configuration(), droolsAssertSteps);
-        }
-        
-        @Override
-        protected List<String> storyPaths() {
-            return new StoryFinder().findPaths(codeLocationFromClass(this.getClass()), "**/stories/*.story", "");
-        }
-    }
+	public class JbehaveTest extends InjectableEmbedder {
+		
+		private DroolsAssertSteps<DroolsAssert> droolsAssertSteps = new DroolsAssertSteps<>();
+		
+		@Test
+		@Override
+		public void run() {
+			Embedder embedder = injectedEmbedder();
+			embedder.useConfiguration(configuration());
+			embedder.useStepsFactory(stepsFactory());
+			embedder.runStoriesAsPaths(storyPaths());
+		}
+		
+		public Configuration configuration() {
+			return new MostUsefulConfiguration()
+					.useStoryParser(new RegexStoryParser(new ExamplesTableFactory(new LoadFromClasspath(this.getClass()), new TableTransformers())))
+					.useStoryReporterBuilder(new StoryReporterBuilder()
+							.withCodeLocation(codeLocationFromClass(this.getClass()))
+							.withDefaultFormats().withFormats(TXT)
+							.withReporters(droolsAssertSteps)
+							.withFailureTrace(true));
+		}
+		
+		public InjectableStepsFactory stepsFactory() {
+			return new InstanceStepsFactory(configuration(), droolsAssertSteps);
+		}
+		
+		protected List<String> storyPaths() {
+			return new StoryFinder().findPaths(codeLocationFromClass(this.getClass()), "**/stories/*.story", "");
+		}
+	}
 
 Additional dependencies required
 
