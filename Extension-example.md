@@ -9,7 +9,7 @@ Session wrapper would be good place to encapsulate application specific session 
     @DroolsSession("classpath:/org/droolsassert/complexEventProcessing.drl")
     public class ExtensionTest {
         
-        @Rule
+        @RegisterExtension
         public ExtendedDroolsAssert drools = new ExtendedDroolsAssert();
         
         @Test(expected = RuntimeException.class)
