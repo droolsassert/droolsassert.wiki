@@ -5,7 +5,7 @@ You can print performance statistic which is automatically gathered while test r
     @DroolsSession("classpath:/org/droolsassert/chrono.drl")
     public class RulesChronoTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
         
         @Test
@@ -37,7 +37,7 @@ You can print performance statistic which is automatically gathered while test r
     @DroolsSession("classpath:/org/droolsassert/chrono.drl")
     public class RulesChronoTest {
         
-        @Rule
+        @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
 
         @Test
