@@ -24,9 +24,9 @@ Spring ant-like [PathMatchingResourcePatternResolver](https://docs.spring.io/spr
         builderProperties = "drools.dump.dir = target/dump",
         logResources = true)
 
-Declare the rule for the test
+Declare JUnit5 [extension](https://junit.org/junit5/docs/current/user-guide/#extensions) for the test ([rule](https://www.baeldung.com/junit-4-rules) for JUnit4)
 
-    @Rule
+    @RegisterExtension
     public DroolsAssert drools = new DroolsAssert();
 
 Specify list of rules expected to be triggered for a scenario with `@TestRules` annotation in addition to assertions inside test method and use other useful utilities to deal with the session.
@@ -38,11 +38,18 @@ Specify list of rules expected to be triggered for a scenario with `@TestRules` 
         assertEquals(1, drools.getObject(AtomicInteger.class).get());
     }
 
-## Latest maven build
-
+## Latest maven build (JUnit5)
     <dependency>
         <groupId>org.droolsassert</groupId>
         <artifactId>droolsassert</artifactId>
-        <version>2.5.3</version>
+        <version>3.0.0</version>
+        <scope>test</scope>
+    </dependency>
+
+## JUnit4
+    <dependency>
+        <groupId>org.droolsassert</groupId>
+        <artifactId>droolsassert</artifactId>
+        <version>2.5.5</version>
         <scope>test</scope>
     </dependency>
