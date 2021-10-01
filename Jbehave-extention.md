@@ -1,58 +1,64 @@
 Change existing and implement new steps.
 
-    public class JbehaveExtentionExample extends JUnitStories {
-        
-        private ExtendedDroolsAssertSteps steps = new ExtendedDroolsAssertSteps();
-        
-        @Override
-        public Configuration configuration() {
-            return new MostUsefulConfiguration()
-                    .useStoryParser(new RegexStoryParser(new ExamplesTableFactory(new LoadFromClasspath(this.getClass()), new TableTransformers())))
-                    .useStoryReporterBuilder(new StoryReporterBuilder()
-                            .withCodeLocation(codeLocationFromClass(this.getClass()))
-                            .withDefaultFormats().withFormats(TXT)
-                            .withReporters(steps)
-                            .withFailureTrace(true));
-        }
-        
-        @Override
-        public InjectableStepsFactory stepsFactory() {
-            return new InstanceStepsFactory(configuration(), steps);
-        }
-        
-        @Override
-        protected List<String> storyPaths() {
-            return new StoryFinder().findPaths(codeLocationFromClass(this.getClass()), "**/extendedStories/*.story", "");
-        }
-        
-        public static class ExtendedDroolsAssertSteps extends DroolsAssertSteps<DroolsAssert> {
-            
-            @Then("no errors reported")
-            public void assertNoErrors() throws Exception {
-                assertEmpty(new ArrayList<Throwable>(drools.getObjects(Throwable.class)));
-            }
-            
-            @Override
-            protected Object resolveVariableFromJson(String type, String expression) {
-                return fromJson(mvelProcessor.process(expression), classOf(type));
-            }
-            
-            @Override
-            protected Object resolveVariableFromJsonResource(String type, String expression) throws IOException {
-                return fromJson(mvelProcessor.process(Resources.toString(resourceResolver.getResource(expression).getURL(), UTF_8)), classOf(type));
-            }
-            
-            @Override
-            protected Object resolveValriableFromYaml(String type, String expression) {
-                return fromYaml(mvelProcessor.process(expression), classOf(type));
-            }
-            
-            @Override
-            protected Object resolveVariableFromYamlResource(String type, String expression) throws IOException {
-                return fromYaml(mvelProcessor.process(Resources.toString(resourceResolver.getResource(expression).getURL(), UTF_8)), classOf(type));
-            }
-        }
-    }
+	public class JbehaveExtentionTest extends InjectableEmbedder {
+		
+		private ExtendedDroolsAssertSteps steps = new ExtendedDroolsAssertSteps();
+		
+		@Test
+		@Override
+		public void run() {
+			Embedder embedder = injectedEmbedder();
+			embedder.useConfiguration(configuration());
+			embedder.useStepsFactory(stepsFactory());
+			embedder.runStoriesAsPaths(storyPaths());
+		}
+		
+		public Configuration configuration() {
+			return new MostUsefulConfiguration()
+					.useStoryParser(new RegexStoryParser(new ExamplesTableFactory(new LoadFromClasspath(this.getClass()), new TableTransformers())))
+					.useStoryReporterBuilder(new StoryReporterBuilder()
+							.withCodeLocation(codeLocationFromClass(this.getClass()))
+							.withDefaultFormats().withFormats(TXT)
+							.withReporters(steps)
+							.withFailureTrace(true));
+		}
+		
+		public InjectableStepsFactory stepsFactory() {
+			return new InstanceStepsFactory(configuration(), steps);
+		}
+		
+		protected List<String> storyPaths() {
+			return new StoryFinder().findPaths(codeLocationFromClass(this.getClass()), "**/extendedStories/*.story", "");
+		}
+		
+		public static class ExtendedDroolsAssertSteps extends DroolsAssertSteps<DroolsAssert> {
+			
+			@Then("no errors reported")
+			public void assertNoErrors() throws Exception {
+				assertEmpty(new ArrayList<Throwable>(drools.getObjects(Throwable.class)));
+			}
+			
+			@Override
+			protected Object resolveVariableFromJson(String type, String expression) {
+				return fromJson(mvelProcessor.process(expression), classOf(type));
+			}
+			
+			@Override
+			protected Object resolveVariableFromJsonResource(String type, String expression) throws IOException {
+				return fromJson(mvelProcessor.process(Resources.toString(resourceResolver.getResource(expression).getURL(), UTF_8)), classOf(type));
+			}
+			
+			@Override
+			protected Object resolveValriableFromYaml(String type, String expression) {
+				return fromYaml(mvelProcessor.process(expression), classOf(type));
+			}
+			
+			@Override
+			protected Object resolveVariableFromYamlResource(String type, String expression) throws IOException {
+				return fromYaml(mvelProcessor.process(Resources.toString(resourceResolver.getResource(expression).getURL(), UTF_8)), classOf(type));
+			}
+		}
+	}
 
 Notice mvel snippet in yaml representation and custom step usage
 
