@@ -1,5 +1,7 @@
 It is safe to parallelize test execution.
 
+Run tests in parallel threads of the same JVM:
+
 	<plugin>
 	    <groupId>org.apache.maven.plugins</groupId>
 	    <artifactId>maven-surefire-plugin</artifactId>
@@ -9,4 +11,14 @@ It is safe to parallelize test execution.
 	    </configuration>
 	</plugin>
 
-You may want to extend test rule and make [logging integration](https://confluence.jetbrains.com/display/TCD9/Build+Script+Interaction+with+TeamCity#BuildScriptInteractionwithTeamCity-MessageFlowId) with your CI to gather together logging for the same test though.
+Run tests in parallel in forked JVMs:
+
+	<plugin>
+	    <groupId>org.apache.maven.plugins</groupId>
+	    <artifactId>maven-surefire-plugin</artifactId>
+	    <configuration>
+	        <parallel>classes</parallel>
+	        <forkCount>5</forkCount>
+	    </configuration>
+	</plugin>
+
