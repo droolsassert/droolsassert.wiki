@@ -1,4 +1,4 @@
-Generate activation report to check how many rules were actually triggered during test run.  
+Generate activation report to check how many rules were actually activated during test run.  
 First line of the report shows percentage of activated rules.  
 Other lines show absolute count of rules activation.
 
