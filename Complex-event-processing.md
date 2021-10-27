@@ -130,7 +130,7 @@ test output
 
 **_You can omit `drools.` boilerplate by for extending [test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/ComplexEventProcessing2Test.java) class from the rule if you don't bother._**
 
-Second option is to stick to events. We can wait for the very rule to be triggered and check whether the state of the session is expected after that. Then we are waiting for another scheduled activation to be triggered and check the state and so on. Test would fail in case expected rule is not triggered or the state fails the assertion. This way you free your test code from constants which are always subject to be changed and imply support efforts.
+Second option is to stick to events. We can wait for the very rule to be activated and check whether the state of the session is expected after that. Then we are waiting for another scheduled activation to be executed and check the state and so on. Test would fail in case expected rule is not activated or the state fails the assertion. This way you free your test code from constants which are always subject to be changed and imply support efforts.
         
         @Test
         public void testCallsConnectAndDisconnectLogicStickToEvents() {
