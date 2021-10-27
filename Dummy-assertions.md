@@ -13,7 +13,7 @@ Any `AtomicInteger` or `AtomicLong` will be incremented on insertion. Session is
         @RegisterExtension
         public DroolsAssert drools = new DroolsAssert();
 
-When AtomicInteger is inserted then inital value 0 is incremented and the only 'atomic int rule' is triggered. Notice the object is found in the session by it's class, `getObject` method will throw an exception if there will be zero or more than one instance of the class.
+When AtomicInteger is inserted then inital value 0 is incremented and the only 'atomic int rule' is activated. Notice the object is found in the session by it's class, `getObject` method will throw an exception if there will be zero or more than one instance of the class.
 
         @Test
         @TestRules(expected = "atomic int rule")
@@ -24,7 +24,7 @@ When AtomicInteger is inserted then inital value 0 is incremented and the only '
 
 **_You can omit `drools.` boilerplate by for extending [test](https://github.com/droolsassert/droolsassert/blob/master/droolsassert/src/test/java/org/droolsassert/DroolsAssert2Test.java) class from the rule if you don't bother._**
 
-Atomic long rule will be triggered twice, `getObjects` method returns all instances of the class as a list, there were left 3 facts in total in the session for the following case.
+Atomic long rule will be activated twice, `getObjects` method returns all instances of the class as a list, there were left 3 facts in total in the session for the following case.
 
         @Test
         @TestRules(expected = { "atomic int rule", "atomic long rule" })
@@ -35,7 +35,7 @@ Atomic long rule will be triggered twice, `getObjects` method returns all instan
             assertEquals(2, drools.getObjects(AtomicLong.class).size());
         }
 
-You can assert how many times the rule was triggered and use method local `ignore` option. Wildcards could be used to ignore multiple rules matching a pattern, [more](https://github.com/droolsassert/droolsassert/wiki/Name-patterns)
+You can assert how many times the rule was activated and use method local `ignore` option. Wildcards could be used to ignore multiple rules matching a pattern, [more](https://github.com/droolsassert/droolsassert/wiki/Name-patterns)
     
         @Test
         @TestRules(expectedCount = { "2", "atomic long rule" }, ignore = "* int rule")
@@ -44,11 +44,11 @@ You can assert how many times the rule was triggered and use method local `ignor
             assertEquals(2, drools.getObjects(AtomicLong.class).size());
         }
 
-No rules expected to be triggered when we insert BigDecimal and object should have it's default zero value. 
+No rules expected to be activated when we insert BigDecimal and object should have it's default zero value. 
 
         @Test
         @TestRules(expected = {})
-        public void testNoRulesWereTriggered() {
+        public void testNoRulesWereActivated() {
             drools.insertAndFire(new BigDecimal(0));
             drools.assertFactsCount(1);
             assertEquals(0, drools.getObject(BigDecimal.class).intValue());
