@@ -37,19 +37,3 @@ Specify list of rules expected to be activated for a scenario with `@TestRules` 
         drools.insertAndFire(new AtomicInteger());
         assertEquals(1, drools.getObject(AtomicInteger.class).get());
     }
-
-## Latest maven build (JUnit5)
-    <dependency>
-        <groupId>org.droolsassert</groupId>
-        <artifactId>droolsassert</artifactId>
-        <version>3.0.10</version>
-        <scope>test</scope>
-    </dependency>
-
-## JUnit4
-    <dependency>
-        <groupId>org.droolsassert</groupId>
-        <artifactId>droolsassert</artifactId>
-        <version>2.5.10</version>
-        <scope>test</scope>
-    </dependency>
