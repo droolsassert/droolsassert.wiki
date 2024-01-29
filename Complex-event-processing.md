@@ -45,7 +45,7 @@ Second call dropped because callee is busy
 
 state transition graph  
 
-<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png"  align="center" width="600" />
+<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png"  align="center" width="548" />
 
 test output
 
@@ -102,7 +102,7 @@ First call dismissed in favor of the second call
 
 state transition graph  
 
-<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph2.png"  align="center" width="600" />
+<img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph2.png"  align="center" width="343" />
 
 test output
 
