@@ -46,7 +46,7 @@ Second call dropped because callee is busy
 state transition graph  
 
 <p align="center" width="100%">
-  <img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png" width="60%" />
+  <img src="https://github.com/droolsassert/droolsassert/blob/master/wiki-data/stateTransitionGraph.png" width="65%" />
 </p>
 
 test output
