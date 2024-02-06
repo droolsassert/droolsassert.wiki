@@ -3,9 +3,9 @@
 Any `AtomicInteger` or `AtomicLong` will be incremented on insertion. Session is created for `rules.drl`, both `before` and `after` rules will not be used while assertion in all test methods.
 
     @DroolsSession(resources = {
-            "classpath:/org/droolsassert/rules.drl",
-            "classpath:/com/company/project/*/{regex:.*.(drl|dsl|xlsx|gdst)}",
-            "classpath:/com/company/project/*/ruleUnderTest.rdslr" },
+            "classpath*:/org/droolsassert/rules.drl",
+            "classpath*:/com/company/project/*/{regex:.*.(drl|dsl|xlsx|gdst)}",
+            "classpath*:/com/company/project/*/ruleUnderTest.rdslr" },
             ignoreRules = { "before", "after" },
             logResources = true)
     public class DroolsAssertTest {
