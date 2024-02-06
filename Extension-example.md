@@ -91,10 +91,8 @@ Session wrapper would be good place to encapsulate application specific session 
 
 **trade.yaml**
 
-    {
-        tradeDate: '${T0}',
-        settlementDate: '${businessDay(24)}'
-    }
+    tradeDate: '${T0}',
+    settlementDate: '${businessDay(24)}'
 
 **Output**
 
