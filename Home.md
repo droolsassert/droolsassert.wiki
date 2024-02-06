@@ -17,7 +17,7 @@ Unit test is about taking minimum piece of code and test all possible usecases d
 Specify any combination of rules you want to test in single session using `@DroolsSession`, `logResources` to see what was actually included.  
 Spring ant-like [PathMatchingResourcePatternResolver](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/support/PathMatchingResourcePatternResolver.html) gives you robust tool to include functionality you want to test together or segregate.  
 
-    @DroolsSession("**/project/*/ruleUnderTest.drl")
+    @DroolsSession("**/project/rules/ruleUnderTest.drl")
 
 Declare JUnit5 [extension](https://junit.org/junit5/docs/current/user-guide/#extensions) for the test ([rule](https://www.baeldung.com/junit-4-rules) for JUnit4)
 
